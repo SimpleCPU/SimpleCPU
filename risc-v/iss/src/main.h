@@ -51,11 +51,12 @@ extern CPU_State PREV_STATE, CURRENT_STATE, NEXT_STATE;
 extern int RUN_BIT;     /* Run bit                  */
 /*extern int prev_pc;      Previous program counter */
 extern int instr_count; /* Instruction count        */
-uint32_t   instr_opcode;
+extern uint32_t instr_opcode;
 extern int my_count;
 
 uint32_t mem_read_32(uint32_t address);
 void     mem_write_32(uint32_t address, uint32_t value);
+void     mem_write(uint32_t address, uint32_t value, int nbytes);
 
 void process_instruction(uint32_t);
 void load_instr_opcode(uint32_t);

@@ -547,7 +547,7 @@ void execute_s (unsigned int funct3, uint32_t rs1, uint32_t rs2, int imm) {
             sign = (imm & 0x800)>>11;
             imm = (sign) ? (imm | shift_val) : imm;
             address = CURRENT_STATE.REGS[rs1] + imm;
-            mem_write_32(address, CURRENT_STATE.REGS[rs1]&0xFF);
+            mem_write(address, CURRENT_STATE.REGS[rs2], 1);
             printf ("[%d] PC:%.8x\tINSTR:%.8x\t SB X%-2d, X%-2d, 0x%-32x\n", 
                 instr_count,
                 CURRENT_STATE.PC,
@@ -566,8 +566,8 @@ void execute_s (unsigned int funct3, uint32_t rs1, uint32_t rs2, int imm) {
             shift_val = shift_const(20);
             sign = (imm & 0x800)>>11;
             imm = (sign) ? (imm | shift_val) : imm;
-            address = (CURRENT_STATE.REGS[rs1] + imm) & 0xFFFFFFFE;
-            mem_write_32(address, CURRENT_STATE.REGS[rs1]&0xFFFF);
+            address = CURRENT_STATE.REGS[rs1] + imm;
+            mem_write(address, CURRENT_STATE.REGS[rs2], 2);
             printf ("[%d] PC:%.8x\tINSTR:%.8x\t SH X%-2d, X%-2d, 0x%-32x\n", 
                 instr_count,
                 CURRENT_STATE.PC,
@@ -586,9 +586,8 @@ void execute_s (unsigned int funct3, uint32_t rs1, uint32_t rs2, int imm) {
             shift_val = shift_const(20);
             sign = (imm & 0x800)>>11;
             imm = (sign) ? (imm | shift_val) : imm;
-            // Align the address to a word boundary
-            address = (CURRENT_STATE.REGS[rs1] + imm) & 0xFFFFFFFC;
-            mem_write_32(address, CURRENT_STATE.REGS[rs1]);
+            address = CURRENT_STATE.REGS[rs1] + imm;
+            mem_write(address, CURRENT_STATE.REGS[rs2], 4);
             //printf ("Writing to: 0x%-8x", address);
             NEXT_STATE.PC = CURRENT_STATE.PC + 4;
             printf ("[%d] PC:%.8x\tINSTR:%.8x\t SW X%-2d, X%-2d, 0x%-32x\n", 

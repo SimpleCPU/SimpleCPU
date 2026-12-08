@@ -38,6 +38,7 @@ int INSTRUCTION_COUNT;
 int prev_pc;
 int instr_count;
 int my_count = 0;
+uint32_t instr_opcode;
 AssocEntry* data_mem = NULL;  // global hash map
 
 // Set a key
@@ -126,6 +127,14 @@ void mem_write_32(uint32_t address, uint32_t value)
 
     //    //}
     //}
+}
+
+/* Write the low nbytes of value from address up, byte by byte (little endian, any alignment) */
+void mem_write(uint32_t address, uint32_t value, int nbytes)
+{
+    int i;
+    for (i = 0; i < nbytes; i++)
+        assoc_set(address + i, (value >> (8 * i)) & 0xFF);
 }
 
 /***************************************************************/
